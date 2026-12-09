@@ -16,7 +16,8 @@ Fala (uma linha, gerada com a mesma voz do vídeo, conferida pelo Whisper com a 
   Com a voz Jeff, escreva "Auto Digital" separado e "O link está no perfil" (ela erra "Autodigital",
   "achados" e "link na bio"). Com o ElevenLabs pode ser "Ofertas de Natal na Autodigital. Link na bio."
   Depois de 25/12, troque "de Natal" por "imperdíveis" (tela: "Ofertas imperdíveis · link na bio").
-Duração da cena: fala + 0,6 s, mínimo 3,0 s e máximo 4,0 s.
+Duração da cena: fala + 0,85 s (inclui 0,25 s antes), mínimo 3,0 s e máximo 5,0 s
+(09/12: a fala da Jeff tem ~4,2 s e seria cortada com o máximo antigo de 4,0 s).
 """
 import sys, os, subprocess, math, tempfile
 from PIL import Image, ImageDraw
@@ -46,7 +47,7 @@ def main():
               "silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.08,areverse,"
               "adelay=250:all=1")
         subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", fala, "-af", af, "-ar", "44100", "-ac", "2", voz], check=True)
-    dur = min(4.0, max(3.0, (dur_of(voz) + 0.6) if voz else 3.0))
+    dur = min(5.0, max(3.0, (dur_of(voz) + 0.85) if voz else 3.0))
 
     # 2) cena: fundo roxo do canal, corvo, pílula AUTODIGITAL, site grande, linha da chamada
     pill = pill_sprite("AUTODIGITAL", f_label, (20, 30, 50), YELLOW)
