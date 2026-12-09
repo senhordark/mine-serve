@@ -8,3 +8,10 @@
 - voice.py: Kokoro (voz antiga, NÃO usar: o dono acha robótica).
 - Ritmo aprovado: narração com atempo 0.92, 0.35s antes de cada fala e 1.15s de pausa depois de cada fato.
 - Voz principal: ElevenLabs, voz "Fernando Borges" (voice_id 6pQlwCgfwffNdI3jjzM6), modelo eleven_v4.
+
+## Vídeos LONGOS (~6 min, a cada 3 dias, pedido do dono em 08/12/2026)
+- make_longo.py: modelo do vídeo longo (17 cenas: gancho, 15 fatos, final; barra de progresso de 15 segmentos; pílula com o número-chave).
+- montar_longo.py <pasta> 2,2,...,1: monta a narração com várias falas por cena (0.7s entre falas, 2.0s entre cenas) e imprime as durações.
+- finalizar_longo.sh <pasta> <durs> <saida.mp4>: igual ao finalizar.sh, para qualquer número de cenas (trilha com acordes a cada ~6s).
+- Roteiro modelo: roteiros/2026-12-08_LONGO_animais100anos_narracao.txt (33 falas, ~800 palavras → ~6 min com a voz reserva).
+- A voz reserva demora ~40-70 min para 33 falas: rodar em segundo plano (nohup) e acompanhar o log.
