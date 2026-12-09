@@ -16,3 +16,10 @@
 - finalizar_longo.sh <pasta> <durs> <saida.mp4>: igual ao finalizar.sh, para qualquer número de cenas (trilha com acordes a cada ~6s).
 - Roteiro modelo: roteiros/2026-12-08_LONGO_animais100anos_narracao.txt (33 falas, ~800 palavras → ~6 min com a voz reserva).
 - A voz reserva demora ~40-70 min para 33 falas: rodar em segundo plano (nohup) e acompanhar o log.
+
+## Chamada da loja Autodigital no fim (pedido do dono em 09/12/2026)
+- A partir do vídeo das 17h47 de 09/12/2026, TODO vídeo (curto e longo) termina com a chamada de 3–4 s.
+- anuncio.py <video.mp4> <fala.wav> <saida.mp4> ["linha da tela"] — instruções e textos no topo do arquivo.
+- Fala com a voz Jeff: "Ofertas de Natal na loja Auto Digital. O link está no perfil." (conferida pelo Whisper).
+- Legenda do Instagram: terminar com "🎁 Ofertas de Natal na Autodigital: link na bio!"
+- Descrição do YouTube: terminar com "🎁 Ofertas de Natal: https://autodigital.com.br"
