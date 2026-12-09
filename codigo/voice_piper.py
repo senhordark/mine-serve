@@ -13,8 +13,13 @@
 #   roteiro.txt: uma fala por linha. Gera v0.wav, v1.wav... (22 kHz), compatível com montar_voz.py.
 #   Imprime, por fala, o erro (WER) da melhor versão e o texto ouvido; no fim, a lista de durações.
 #   Fala com WER > 0.10 = reescreva a frase mais simples e gere de novo só ela.
-# REGRAS DO ROTEIRO (as mesmas da Supertonic): números SEMPRE por extenso; nada de siglas, nomes
+# REGRAS DO ROTEIRO (aprovadas pelo dono em 09/12/2026): números SEMPRE por extenso; nada de siglas, nomes
 # estrangeiros ou nomes com número colado na narração (podem ficar só no texto da tela).
+#   - Diga "curiosidades", NUNCA "fatos": a Jeff pronuncia "fatos" mal ("facos").
+#   - Frases curtas; evite palavras raras ou regionais na narração (nomes difíceis só no texto da tela).
+#   - Fim do gancho no estilo aprovado: "E tem mais: separei seis curiosidades sobre ela que vão te surpreender."
+# v2 (09/12/2026, pedido do dono: "pausas artificiais"): "Um: ..." vira "Um, ..." (sem parada seca depois
+# do número), fala ~7% mais rápida, mais variação de entonação e pausas curtas entre frases.
 import sys, os, json, re, glob, unicodedata
 import numpy as np, soundfile as sf
 from piper_tts import PiperVoice, SynthesisConfig
@@ -51,8 +56,11 @@ def wer(ref, hyp):
             prev, dp[j] = dp[j], cur
     return dp[len(h)] / max(1, len(r))
 
+NUMS = r"^(Um|Dois|Três|Quatro|Cinco|Seis|Sete|Oito|Nove|Dez|Onze|Doze|Treze|Catorze|Quinze)\s*:\s*"
+
 def synth(t):
-    cfg = SynthesisConfig(length_scale=1.0, noise_scale=0.667, noise_w_scale=0.8, sentence_silence=0.25)
+    t = re.sub(NUMS, r"\1, ", t)
+    cfg = SynthesisConfig(length_scale=0.93, noise_scale=0.75, noise_w_scale=1.0, sentence_silence=0.12)
     parts = [c for c in voice.synthesize(t, syn_config=cfg)]
     y = np.concatenate([c.audio_float_array for c in parts]).astype(np.float32)
     return y, parts[0].sample_rate
