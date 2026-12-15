@@ -23,3 +23,8 @@
 - Fala com a voz Jeff: "Ofertas de Natal na loja Auto Digital. O link está no perfil." (conferida pelo Whisper).
 - Legenda do Instagram: terminar com "🎁 Ofertas de Natal na Autodigital: link na bio!"
 - Descrição do YouTube: terminar com "🎁 Ofertas de Natal: https://autodigital.com.br"
+
+## Jogos e filmes (pedido do dono em 15/12/2026)
+- Jogos (videogames) e filmes/séries também entram como assunto, com fatos verificáveis (sem boatos, vazamentos ou spoilers).
+- Na tela: nada de personagens, logos, capas, pôsteres ou cenas; só ilustrações genéricas originais (controle, claquete, pipoca, tela de cinema, troféu, ingresso). O nome do título pode aparecer escrito.
+- Com a voz Jeff, não falar o nome estrangeiro do jogo/filme na narração ("o novo jogo de corrida"); o nome fica só na tela.
